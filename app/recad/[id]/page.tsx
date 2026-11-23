@@ -25,7 +25,6 @@ const CadastroPage = () => {
   }
 
   useEffect(() => {
-    console.log("Fetching user data for ID:", id)
     fetchUserData()
   }, [id])
 
