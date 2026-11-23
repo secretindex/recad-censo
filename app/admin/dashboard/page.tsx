@@ -1,6 +1,6 @@
-'use client'
-
 import type { Metadata } from "next"
+
+import Link from "next/link"
 
 import { Suspense } from "react"
 import { cookies } from "next/headers"
@@ -41,7 +41,7 @@ async function DashboardContent() {
   }
 
   const sendToCreateCensoPage = () => {
-    redirect('/admin/dashboard/criar-censo')
+    redirect("/admin/dashboard/criar-censo")
   }
 
   return (
@@ -49,11 +49,11 @@ async function DashboardContent() {
       <CardHeader className="flex flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-primary/5 text-primary">
-            <CheckCheck className="size-5" aria-hidden="true" />
+            <CheckCheck className="size-5 text-cyan-500" aria-hidden="true" />
           </div>
           <div>
             <CardTitle>Painel Administrativo</CardTitle>
-            <CardDescription>Sessão autenticada com sucesso.</CardDescription>
+            <CardDescription>Administre os censos previdenciários.</CardDescription>
           </div>
         </div>
         <form action={logout}>
@@ -76,14 +76,19 @@ async function DashboardContent() {
       <CardContent className="flex flex-col gap-2 justify-center">
         <h2 className="text-md font-semibold">Selecione as opções abaixo</h2>
         <div className="flex gap-2">
-          <Button className="w-1/2 py-16" variant={`outline`}>
-            <PlusCircle
-              onClick={sendToCreateCensoPage}
-            />{" "}
-            Criar novo censo
+          <Button
+            render={<Link href="/admin/dashboard/criar-censo" />}
+            className="w-1/2 py-16 flex flex-col gap-2 transition-all ease-in-out"
+            variant={`outline`}
+          >
+            <PlusCircle className=" size-5" /> Criar novo censo
           </Button>
-          <Button className="w-1/2 py-16" variant={"outline"}>
-            <ListIcon /> Listar todos os censos
+          <Button
+            render={<Link href="/admin/dashboard/censos" />}
+            className="w-1/2 py-16 flex flex-col gap-2 transition-all ease-in-out"
+            variant={"outline"}
+          >
+            <ListIcon className="size-5" /> Listar todos os censos
           </Button>
         </div>
       </CardContent>

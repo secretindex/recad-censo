@@ -10,7 +10,6 @@ import {
   Lock,
   LogIn,
   Mail,
-  ShieldCheck,
 } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -42,7 +41,7 @@ export function LoginForm() {
     <Card className="w-full max-w-md border-border/80 bg-card/95 shadow-xl/5 backdrop-blur-sm">
       <CardHeader className="items-center space-y-3 pb-2 text-center">
         <div className="mx-auto flex size-12 items-center justify-center rounded-xl border border-border bg-primary/5 text-primary shadow-xs">
-          <CheckCheck className="size-6" aria-hidden="true" />
+          <CheckCheck className="size-6 text-cyan-500" aria-hidden="true" />
         </div>
         <div className="space-y-1">
           <CardTitle className="text-2xl font-semibold tracking-tight">
