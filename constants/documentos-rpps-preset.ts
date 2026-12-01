@@ -8,6 +8,7 @@ export interface DocumentoItem {
   ordem: number;
 }
 
+// Depois aprender o que é Record<K, T> e como funciona
 export type DocumentacaoPorCategoria = Record<CategoriaServidor, DocumentoItem[]>;
 
 export const DOCUMENTACAO_INICIAL_PRESET: DocumentacaoPorCategoria = {
