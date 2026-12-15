@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, Dispatch, SetStateAction } from "react"
+import { useState, Dispatch, SetStateAction } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
@@ -50,7 +50,7 @@ export function DocumentosPorCategoria({
 }: Props) {
   const [abaAtiva, setAbaAtiva] = useState<CategoriaServidor>("ativos")
 
-  // New document fields
+  // ----------
   const [novoNome, setNovoNome] = useState("")
   const [novaDescricao, setNovaDescricao] = useState("")
   const [novoObrigatorio, setNovoObrigatorio] = useState(true)
@@ -64,10 +64,10 @@ export function DocumentosPorCategoria({
 
       const novoItem: DocumentoItem = {
         id: generateSlug(abaAtiva, novoNome),
-        nome: novoNome.trim(),
-        descricao: novaDescricao.trim(),
-        obrigatorio: novoObrigatorio,
-        ordem: listaAtual.length + 1, // Add new item at the end of the list
+        name: novoNome.trim(),
+        description: novaDescricao.trim(),
+        required: novoObrigatorio,
+        order: listaAtual.length + 1,
       }
 
       return {
@@ -76,7 +76,6 @@ export function DocumentosPorCategoria({
       }
     })
 
-    // Limpa os campos após adicionar
     setNovoNome("")
     setNovaDescricao("")
     setNovoObrigatorio(true)
@@ -90,7 +89,7 @@ export function DocumentosPorCategoria({
     setDocumentacao((prev) => {
       const novaLista = prev[categoria]
         .filter((doc) => doc.id !== idParaRemover)
-        .map((doc, index) => ({ ...doc, ordem: index + 1 }))
+        .map((doc, index) => ({ ...doc, order: index + 1 }))
 
       return {
         ...prev,
@@ -107,7 +106,7 @@ export function DocumentosPorCategoria({
     setDocumentacao((prev) => ({
       ...prev,
       [categoria]: prev[categoria].map((doc) =>
-        doc.id === id ? { ...doc, obrigatorio: !doc.obrigatorio } : doc,
+        doc.id === id ? { ...doc, required: !doc.required } : doc,
       ),
     }))
   }
@@ -196,11 +195,11 @@ export function DocumentosPorCategoria({
                     <FileText className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                     <div>
                       <p className="font-medium text-sm">
-                        {doc.ordem}. {doc.nome}
+                        {doc.order}. {doc.name}
                       </p>
-                      {doc.descricao && (
+                      {doc.description && (
                         <p className="text-xs text-muted-foreground">
-                          {doc.descricao}
+                          {doc.description}
                         </p>
                       )}
                     </div>
@@ -212,8 +211,8 @@ export function DocumentosPorCategoria({
                       onClick={() => handleToggleObrigatorio(aba.key, doc.id)}
                       className="cursor-pointer"
                     >
-                      <Badge variant={doc.obrigatorio ? "default" : "outline"}>
-                        {doc.obrigatorio ? "Obrigatório" : "Opcional"}
+                      <Badge variant={doc.required ? "default" : "outline"}>
+                        {doc.required ? "Obrigatório" : "Opcional"}
                       </Badge>
                     </button>
 

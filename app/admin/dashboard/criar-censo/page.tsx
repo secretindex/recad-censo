@@ -8,6 +8,7 @@ import {
   CardDescription,
 } from "@/components/ui/card"
 
+// It should import the preset and type;
 import {
   DOCUMENTACAO_INICIAL_PRESET,
   DocumentacaoPorCategoria,
@@ -53,7 +54,7 @@ const fetcher = async (url: string) => {
 const swrStaticOptions = {
   revalidateOnFocus: false,
   revalidateOnReconnect: false,
-  dedupingInterval: 1000 * 60 * 60, // Cache local por 1 hora
+  dedupingInterval: 1000 * 60 * 60,
 }
 
 const SelectCityAndUF = ({
@@ -154,6 +155,8 @@ const SelectMunicipio = ({
 const CreateCenso = () => {
   const [selectedCity, setSelectedCity] = useState<string>("")
   const [municipio, setMunicipio] = useState<MunicipioInfo | null>(null)
+
+  // This is the state passed to the DocumentosPorCategoria component, which is initialized with the preset.
   const [documentacao, setDocumentacao] = useState<DocumentacaoPorCategoria>(
     DOCUMENTACAO_INICIAL_PRESET,
   )
